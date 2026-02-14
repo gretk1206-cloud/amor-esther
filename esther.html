@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jose ❤️ Esther</title>
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #000010, #000000);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+}
+h1 {
+    position: absolute;
+    top: 5%;
+    width: 100%;
+    font-size: 3em;
+    text-shadow: 0 0 25px #ff4da6;
+}
+.photo {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    height: 320px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff4da6;
+    object-fit: cover;
+}
+h2 {
+    position: absolute;
+    bottom: 8%;
+    width: 100%;
+    font-size: 2em;
+    color: #ff99cc;
+    text-shadow: 0 0 15px #ff4da6;
+}
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+</style>
+</head>
+<body><h1>Te Amo Muchote</h1><img class="photo" src="tu_foto.jpg"><h2>Jose ❤️ Esther</h2><canvas id="bg"></canvas>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f7a7a3c5d.mp3?filename=romantic-love-11251.mp3" type="audio/mpeg">
+</audio><script>
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let hearts = [];
+
+for (let i = 0; i < 80; i++) {
+    hearts.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 20 + 10,
+        speed: Math.random() * 1 + 0.5
+    });
+}
+
+function drawHeart(x, y, size) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.bezierCurveTo(x, y - size/2, x - size, y - size/2, x - size, y);
+    ctx.bezierCurveTo(x - size, y + size/2, x, y + size, x, y + size*1.2);
+    ctx.bezierCurveTo(x, y + size, x + size, y + size/2, x + size, y);
+    ctx.bezierCurveTo(x + size, y - size/2, x, y - size/2, x, y);
+    ctx.fillStyle = "#ff4da6";
+    ctx.fill();
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let h of hearts) {
+        drawHeart(h.x, h.y, h.size);
+        h.y -= h.speed;
+
+        if (h.y < -20) {
+            h.y = canvas.height + 20;
+            h.x = Math.random() * canvas.width;
+        }
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script></body>
+</html>
